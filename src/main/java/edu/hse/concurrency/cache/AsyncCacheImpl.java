@@ -5,21 +5,23 @@ import java.util.function.LongSupplier;
 
 public class AsyncCacheImpl<K, V> implements AsyncCache<K, V> {
 
+    private final CacheEngine<K, V> engine;
+
     public AsyncCacheImpl(CacheConfig config, CacheLoader<K, V> loader) {
         this(config, loader, System::nanoTime);
     }
 
     public AsyncCacheImpl(CacheConfig config, CacheLoader<K, V> loader, LongSupplier nanoTime) {
-        // TODO
+        engine = new CacheEngine<>(config, loader, nanoTime, this);
     }
 
     @Override
     public CompletableFuture<V> get(K key) {
-        throw new UnsupportedOperationException("TODO");
+        return engine.get(key);
     }
 
     @Override
     public void close() {
-        throw new UnsupportedOperationException("TODO");
+        engine.close();
     }
 }
